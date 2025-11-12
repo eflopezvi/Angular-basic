@@ -1,12 +1,25 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import {RouterLink, RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterLink, RouterOutlet,CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'estevez-form';
+
+  constructor(private router:Router){}
+
+  get loggedIn(){
+    return localStorage.getItem('logged')==='true';
+
+  }
+
+  logout(){
+    localStorage.removeItem('logged');
+    this.router.navigateByUrl('/login')
+  }
 }

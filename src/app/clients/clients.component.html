@@ -1,0 +1,46 @@
+<div *ngIf="!loggedIn" class="warning">
+  <p>You need to login first.</p>
+  <button (click)="goLogin()">Go to Login</button>
+</div>
+
+<div *ngIf="loggedIn">
+  <section class="card">
+    <h2>Client register</h2>
+    <form (ngSubmit)="save()">
+      <div class="grid">
+        <input [(ngModel)]="form.name" name="name" placeholder="Name" required />
+        <input [(ngModel)]="form.email" name="email" placeholder="Email" required />
+        <input [(ngModel)]="form.phone" name="phone" placeholder="Phone" required />
+        <input [(ngModel)]="form.company" name="company" placeholder="Company" required />
+      </div>
+      <div class="actions">
+        <button type="submit">{{ editIndex === -1 ? 'Add' : 'save' }}</button>
+        <button type="button" class="secondary" (click)="clear()">Clean</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Current Clients</h2>
+    <table *ngIf="clients.length; else empty">
+      <thead>
+        <tr>
+          <th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of clients; let i = index">
+          <td>{{c.name}}</td>
+          <td>{{c.email}}</td>
+          <td>{{c.phone}}</td>
+          <td>{{c.company}}</td>
+          <td>
+            <button (click)="edit(i)">Edit</button>
+            <button class="danger" (click)="remove(i)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #empty><p>there are no clients yet.</p></ng-template>
+  </section>
+</div>

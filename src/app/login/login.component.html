@@ -1,0 +1,18 @@
+<section class="card">
+    <h2>Login</h2>
+    <form (ngSubmit)="onSubmit()" >
+        <label>User
+            <input [(ngModel)]="user" name="user" required />
+
+        </label>
+
+        <label>Password
+            <input [(ngModel)]="password" name="password" required />
+        </label>
+
+        <button type="submit">Enter</button>
+        <p class="error" *ngIf="error">Incorrect user or password</p>
+
+    </form>
+
+</section>

@@ -1,0 +1,31 @@
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0b5fff;
+    color: #fff;
+    padding: 10px 16px
+}
+
+.topbar a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+.brand {
+    font-weight: 700;
+}
+
+.container {
+    max-width: 900px;
+    margin: 24 auto;
+    padding: 0 16px;
+}
+
+button {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer
+}
